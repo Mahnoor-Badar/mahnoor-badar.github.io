@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter &amp; AI Developer — Portfolio</title>
+<meta name="description" content="Final-year BSIT student building Flutter, Firebase and LLM-powered apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F4EEDD; --olive:#5F6733; --ink:#3A3D1F; --muted:#565A33; --caramel:#9C5A1B;
+  --line:rgba(95,103,51,.28); --soft:#EAE2CB;
+  --head:'Fraunces',serif; --body:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);line-height:1.6}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--caramel);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--head)}
+
+nav{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{color:var(--olive);display:flex;align-items:center}
+.brand svg{width:34px;height:34px;display:block}
+.navlinks{display:flex;gap:26px;font-size:14px;font-weight:500}
+.navlinks a{padding:4px 0;border-bottom:2px solid transparent}
+.navlinks a:hover{border-color:var(--caramel)}
+
+.btn{display:inline-block;font-size:15px;font-weight:600;padding:14px 30px;border-radius:999px;border:2px solid var(--caramel)}
+.btn-solid{background:var(--caramel);color:var(--cream)}
+.btn-ghost{border-color:var(--olive);color:var(--olive)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+
+.hero{padding:72px 0}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.photo{width:100%;max-width:360px;aspect-ratio:4/5;justify-self:center;border-radius:200px 200px 24px 24px;background:var(--olive);object-fit:cover;display:block}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin-bottom:16px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--caramel)}
+h1.name{font-weight:600;font-size:clamp(36px,6vw,64px);line-height:1.1;margin:0 0 18px;max-width:620px;color:var(--ink)}
+.hero-desc{font-size:18px;color:var(--muted);margin-bottom:28px;max-width:56ch}
+.hero-desc strong{color:var(--ink);font-weight:600}
+
+section{padding:84px 0;border-top:1px solid var(--line)}
+section.olive{background:var(--olive);color:var(--cream);border-top:0}
+.sec-title{font-size:38px;font-weight:600;margin-bottom:40px}
+.sec-title::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--caramel);margin-top:12px}
+
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.about-grid p{font-size:17px;color:var(--muted);margin-bottom:18px;max-width:62ch}
+.about-grid p strong{color:var(--ink);font-weight:600}
+.lead-list{list-style:none;display:grid;gap:10px;margin-top:6px;max-width:62ch}
+.lead-list li{color:var(--muted);font-size:15px;padding-left:18px;position:relative}
+.lead-list li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--caramel)}
+.lead-list strong{color:var(--ink);font-weight:600}
+.stat-col{display:grid;gap:14px}
+.stat{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--olive);border-radius:10px;padding:18px 22px}
+.stat b{display:block;font-family:var(--head);font-size:20px;font-weight:600}
+.stat span{color:var(--muted);font-size:14px}
+
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill-card{background:var(--cream);color:var(--ink);border-radius:14px;padding:22px}
+.lvl{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.skill-card h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.skill-card p{color:var(--muted);font-size:14px}
+
+.timeline{margin-left:10px;padding-left:36px;border-left:2px solid var(--olive);display:grid;gap:34px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-46px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--cream);border:3px solid var(--olive)}
+.tl-item:first-child::before{background:var(--caramel);border-color:var(--caramel)}
+.tl-year{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--olive);margin-bottom:4px}
+.tl-item h3{font-size:22px;font-weight:600}
+.tl-item p{color:var(--muted);font-size:15px}
+
+.cert-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.cert-card{background:var(--soft);border:1px solid var(--line);border-top:4px solid var(--olive);border-radius:14px;padding:26px 28px}
+.cert-card h3{font-size:22px;font-weight:600;margin-bottom:4px}
+.cert-card p{color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);border:1px solid var(--olive);border-radius:999px;padding:4px 14px;white-space:nowrap}
+.cert-card .tag{margin-top:14px}
+.cert-card.feature{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.cert-card.feature img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+.cert-card .meta{margin-top:12px;font-size:14px}
+
+.project-list{display:grid;gap:22px}
+.project-card{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--olive);border-radius:14px;padding:30px 34px}
+.project-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px}
+.project-card h3{font-size:28px;font-weight:600}
+.project-card > p{color:var(--muted);font-size:16px;max-width:72ch;margin-bottom:20px}
+.stack-row{display:flex;flex-wrap:wrap;gap:8px}
+.stack-pill{font-size:13px;font-weight:500;padding:5px 14px;border-radius:999px;background:var(--olive);color:var(--cream)}
+
+.contact{text-align:center}
+.contact .sec-title::after{margin:12px auto 0;background:var(--cream)}
+.contact-lede{font-size:17px;max-width:560px;margin:0 auto 32px}
+.social-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.social-card{display:flex;align-items:center;gap:10px;padding:14px 32px;background:var(--caramel);color:var(--cream);border-radius:999px;font-size:15px;font-weight:600}
+.social-card svg{width:20px;height:20px}
+footer{text-align:center;padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer span{color:var(--olive);font-weight:600}
+
+@media (max-width:900px){
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .photo{max-width:280px}
+  .skill-grid{grid-template-columns:repeat(2,1fr)}
+  .cert-card.feature{grid-template-columns:1fr}
+  .navlinks{gap:14px;font-size:13px}
+}
+@media (max-width:560px){
+  .skill-grid{grid-template-columns:1fr}
+  .navlinks a:nth-child(n+4){display:none}
+  .project-top{flex-direction:column;align-items:flex-start}
+  .project-card{padding:24px 22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></a>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a>
+      <a href="#certifications">Certifications</a><a href="#project">Projects</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status"><i></i>Final-year BSIT student</div>
+        <h1 class="name">Flutter apps built with care, plus AI products that work.</h1>
+        <p class="hero-desc">Mainly focused on <strong>Flutter and Firebase</strong> apps, and also skilled at building AI products with <strong>agentic AI, generative AI and RAG</strong>.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#project">See my work</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <img class="photo" src="mahnoor.jpg" alt="Portrait photo" onerror="this.remove()">
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 class="sec-title">About</h2>
+      <div class="about-grid">
+        <div>
+          <p>Hi, I'm <strong>Mahnoor</strong>, a <strong>final-year BSIT student</strong> who builds mobile apps with <strong>Flutter, Dart and Firebase</strong>, backed by <strong>MySQL</strong> and <strong>HTML5/CSS3</strong> fundamentals.</p>
+          <p>I also work with <strong>agentic AI, generative AI and RAG</strong>. I have led teams in <strong>2 AI hackathons</strong> as an LLM integration developer, and built <strong>LawTalks</strong> solo at the GDG Live Pakistan Buildathon 2026.</p>
+          <ul class="lead-list">
+            <li><strong>Team lead:</strong> two Generative AI hackathon projects, Pak Angels × Aspire Pakistan, Cohort 11</li>
+            <li><strong>GDG member:</strong> developer webinars, technical sessions and tech events</li>
+            <li><strong>Buildathon participant:</strong> solo, GDG Live Pakistan Buildathon 2026</li>
+          </ul>
+        </div>
+        <div class="stat-col">
+          <div class="stat"><b>Final Year</b><span>BS Information Technology</span></div>
+          <div class="stat"><b>Flutter · Dart</b><span>primary app-development stack</span></div>
+          <div class="stat"><b>3 hackathon projects</b><span>2 as team lead, 1 solo buildathon</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="olive">
+    <div class="wrap">
+      <h2 class="sec-title">Skills</h2>
+      <div class="skill-grid">
+        <div class="skill-card"><span class="lvl">app dev</span><h3>Flutter</h3><p>Cross-platform UI and app logic, widget-driven.</p></div>
+        <div class="skill-card"><span class="lvl">language</span><h3>Dart</h3><p>Core language behind every Flutter build.</p></div>
+        <div class="skill-card"><span class="lvl">backend</span><h3>Firebase</h3><p>Auth, real-time data, and app backends.</p></div>
+        <div class="skill-card"><span class="lvl">database</span><h3>MySQL</h3><p>Comfortable across full CRUD operations.</p></div>
+        <div class="skill-card"><span class="lvl">web</span><h3>HTML5 / CSS3</h3><p>Structuring and styling clean web pages.</p></div>
+        <div class="skill-card"><span class="lvl">ai</span><h3>Generative AI</h3><p>LLM-powered features and prompt-driven apps.</p></div>
+        <div class="skill-card"><span class="lvl">ai</span><h3>Agentic AI</h3><p>Agent-style workflows built around LLMs.</p></div>
+        <div class="skill-card"><span class="lvl">ai</span><h3>RAG</h3><p>Grounding model answers in retrieved knowledge.</p></div>
+        <div class="skill-card"><span class="lvl">ai</span><h3>LLM Integration</h3><p>Wiring language models into real products.</p></div>
+        <div class="skill-card"><span class="lvl">language</span><h3>Python</h3><p>Backend logic and AI service code.</p></div>
+        <div class="skill-card"><span class="lvl">language</span><h3>C / C++</h3><p>Basic proficiency in C and C++.</p></div>
+        <div class="skill-card"><span class="lvl">backend</span><h3>FastAPI</h3><p>REST APIs with request rate limiting.</p></div>
+        <div class="skill-card"><span class="lvl">backend</span><h3>REST API</h3><p>Designing and consuming APIs that connect apps to data.</p></div>
+        <div class="skill-card"><span class="lvl">cloud</span><h3>Vertex AI · Google Cloud</h3><p>Hosting and running AI agents in the cloud.</p></div>
+        <div class="skill-card"><span class="lvl">deployment</span><h3>Cloudflare</h3><p>Hosting and deploying projects online.</p></div>
+        <div class="skill-card"><span class="lvl">deployment</span><h3>Streamlit Cloud</h3><p>Deploying Python apps and AI demos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2 class="sec-title">Education</h2>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-year">In progress · Final Year</div><h3>BS Information Technology</h3><p>Undergraduate degree, currently in the final year.</p></div>
+        <div class="tl-item"><div class="tl-year">Intermediate</div><h3>ICS — Punjab College, Ayub Park Campus</h3><p>Rawalpindi</p></div>
+        <div class="tl-item"><div class="tl-year">Matriculation</div><h3>FG Girls Public High School</h3><p>Lalazar, Rawalpindi</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <h2 class="sec-title">Certifications</h2>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div>
+            <h3>Generative and Agentic AI Application Developer Certificate</h3>
+            <p>Pak Angels · Generative &amp; Agentic AI Training, Cohort 11 (Aug – Oct 2026)</p>
+            <p class="meta">Issued October 17, 2026<br>Certificate ID: PAGAI-TP-0349</p>
+            <span class="tag">Top Performer</span>
+          </div>
+        </div>
+        <div class="cert-card">
+          <h3>Mobile App Development</h3>
+          <p>Bano Qabil</p>
+          <span class="tag">Certificate</span>
+        </div>
+        <div class="cert-card">
+          <h3>Certificate of Merit — Discipline</h3>
+          <p>Punjab College · Served as Student Proctor</p>
+          <span class="tag">Merit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="wrap">
+      <h2 class="sec-title">Projects</h2>
+      <div class="project-list">
+        <div class="project-card">
+          <div class="project-top"><h3>Tutor Connect</h3><span class="tag">collaborator</span></div>
+          <p>A tutoring app built to connect students with the right tutors. I worked on this as part of a collaborative team, contributing to the app's Flutter front end and data handling to help the experience come together end to end.</p>
+          <div class="stack-row"><span class="stack-pill">Flutter</span><span class="stack-pill">Dart</span><span class="stack-pill">Firebase</span><span class="stack-pill">Team collaboration</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h3>Bano Qabil Student App</h3><span class="tag">collaborator</span></div>
+          <p>A student management app built as part of a team. I developed the coordinator module: application review, batches, instructor assignment, notices, and a reports dashboard. I also analyzed requirements to support feature and pricing planning.</p>
+          <div class="stack-row"><span class="stack-pill">Flutter</span><span class="stack-pill">Dart</span><span class="stack-pill">Firebase</span><span class="stack-pill">REST API</span><span class="stack-pill">Team collaboration</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h3>ThinkB4</h3><span class="tag">hackathon · team lead</span></div>
+          <p>A cyber security awareness platform with a simulated phishing environment for school-going students. It captures their response as an MCQ option, then explains what they did and what could have been done had they chosen the other options. I led the team and worked on the LLM integration.</p>
+          <div class="stack-row"><span class="stack-pill">LLM integration</span><span class="stack-pill">Generative AI</span><span class="stack-pill">Team lead</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h3>Lockin</h3><span class="tag">hackathon · team lead</span></div>
+          <p>An AI tutor that teaches students any topic in Urdish and quizzes them to gauge understanding. If a student fails the quiz, it explains again with a new analogy. It stays within the educational domain, keeps a child-friendly environment by avoiding vulgar language, and often supports voice explanations. I led the team and worked on the LLM integration.</p>
+          <div class="stack-row"><span class="stack-pill">LLM integration</span><span class="stack-pill">Generative AI</span><span class="stack-pill">Voice explanations</span><span class="stack-pill">Team lead</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h3>LawTalks</h3><span class="tag">hackathon · solo</span></div>
+          <p>An AI-powered legal awareness prototype for Pakistani citizens, built independently for the GDG Live Pakistan Buildathon 2026. An integrated AI agent retrieves relevant legal information and gives source-backed responses. I also developed the backend APIs and implemented request rate limiting.</p>
+          <div class="stack-row"><span class="stack-pill">Flutter</span><span class="stack-pill">Python</span><span class="stack-pill">FastAPI</span><span class="stack-pill">Firebase</span><span class="stack-pill">Vertex AI</span><span class="stack-pill">Google Cloud</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><h3>XO Clash</h3><span class="tag">mini game</span></div>
+          <p>A mini game made with Flutter and Dart.</p>
+          <div class="stack-row"><span class="stack-pill">Flutter</span><span class="stack-pill">Dart</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact olive">
+    <div class="wrap">
+      <h2 class="sec-title">Let's connect</h2>
+      <p class="contact-lede">Open to opportunities, collaborations, and conversations about Flutter, app development, or anything in between.</p>
+      <div class="social-row">
+        <a class="social-card" href="https://www.linkedin.com/in/mahnoor-badar-a28085318/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8" y2="8"/><path d="M12 16v-5a2 2 0 0 1 4 0v5"/></svg>LinkedIn
+        </a>
+        <a class="social-card" href="https://github.com/Mahnoor-Badar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><p>© 2026 · Portfolio</p></footer>
+
+</body>
+</html>
